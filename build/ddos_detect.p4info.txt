@@ -1,0 +1,478 @@
+# proto-file: p4/config/v1/p4info.proto
+# proto-message: p4.config.v1.P4Info
+
+pkg_info {
+  arch: "v1model"
+}
+tables {
+  preamble {
+    id: 41709338
+    name: "MyIngress.spoof_guard"
+    alias: "spoof_guard"
+  }
+  match_fields {
+    id: 1
+    name: "standard_metadata.ingress_port"
+    bitwidth: 9
+    match_type: EXACT
+  }
+  match_fields {
+    id: 2
+    name: "hdr.ethernet.srcAddr"
+    bitwidth: 48
+    match_type: EXACT
+  }
+  match_fields {
+    id: 3
+    name: "hdr.ipv4.srcAddr"
+    bitwidth: 32
+    match_type: EXACT
+  }
+  action_refs {
+    id: 18321804
+  }
+  action_refs {
+    id: 25652968
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 18321804
+  }
+  size: 16384
+}
+tables {
+  preamble {
+    id: 35216564
+    name: "MyIngress.ctrl_plane_guard"
+    alias: "ctrl_plane_guard"
+  }
+  match_fields {
+    id: 1
+    name: "hdr.ipv4.dstAddr"
+    bitwidth: 32
+    match_type: EXACT
+  }
+  action_refs {
+    id: 17391984
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 21257015
+  }
+  size: 8
+}
+tables {
+  preamble {
+    id: 43480203
+    name: "MyIngress.flow_guard"
+    alias: "flow_guard"
+  }
+  match_fields {
+    id: 1
+    name: "hdr.ipv4.srcAddr"
+    bitwidth: 32
+    match_type: EXACT
+  }
+  match_fields {
+    id: 2
+    name: "hdr.ipv4.dstAddr"
+    bitwidth: 32
+    match_type: EXACT
+  }
+  match_fields {
+    id: 3
+    name: "hdr.ipv4.protocol"
+    bitwidth: 8
+    match_type: EXACT
+  }
+  match_fields {
+    id: 4
+    name: "meta.feat.sport"
+    bitwidth: 16
+    match_type: EXACT
+  }
+  match_fields {
+    id: 5
+    name: "meta.feat.dport"
+    bitwidth: 16
+    match_type: EXACT
+  }
+  action_refs {
+    id: 33352665
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 21257015
+  }
+  size: 32768
+}
+tables {
+  preamble {
+    id: 37375156
+    name: "MyIngress.ipv4_lpm"
+    alias: "ipv4_lpm"
+  }
+  match_fields {
+    id: 1
+    name: "hdr.ipv4.dstAddr"
+    bitwidth: 32
+    match_type: LPM
+  }
+  action_refs {
+    id: 28792405
+  }
+  action_refs {
+    id: 25652968
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 21257015
+  }
+  size: 4096
+}
+tables {
+  preamble {
+    id: 36156258
+    name: "MyIngress.arp_ctl"
+    alias: "arp_ctl"
+  }
+  action_refs {
+    id: 24840994
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 21257015
+  }
+  size: 1
+}
+tables {
+  preamble {
+    id: 41584149
+    name: "MyIngress.telemetry_ctl"
+    alias: "telemetry_ctl"
+  }
+  match_fields {
+    id: 1
+    name: "hdr.ipv4.srcAddr"
+    bitwidth: 32
+    match_type: TERNARY
+  }
+  match_fields {
+    id: 2
+    name: "hdr.ipv4.dstAddr"
+    bitwidth: 32
+    match_type: TERNARY
+  }
+  match_fields {
+    id: 3
+    name: "hdr.ipv4.protocol"
+    bitwidth: 8
+    match_type: TERNARY
+  }
+  action_refs {
+    id: 29466412
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 21257015
+  }
+  size: 4096
+}
+tables {
+  preamble {
+    id: 38969432
+    name: "MyIngress.dev_id_ctl"
+    alias: "dev_id_ctl"
+  }
+  action_refs {
+    id: 28238538
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 21257015
+  }
+  size: 1
+}
+tables {
+  preamble {
+    id: 39203729
+    name: "MyIngress.src_rate_limit"
+    alias: "src_rate_limit"
+  }
+  match_fields {
+    id: 1
+    name: "hdr.ipv4.srcAddr"
+    bitwidth: 32
+    match_type: EXACT
+  }
+  action_refs {
+    id: 25892419
+  }
+  action_refs {
+    id: 28755232
+  }
+  action_refs {
+    id: 21257015
+  }
+  initial_default_action {
+    action_id: 21257015
+  }
+  size: 1024
+}
+actions {
+  preamble {
+    id: 21257015
+    name: "NoAction"
+    alias: "NoAction"
+    annotations: "@noWarn(\"unused\")"
+  }
+}
+actions {
+  preamble {
+    id: 28238538
+    name: "MyIngress.set_device_id"
+    alias: "set_device_id"
+  }
+  params {
+    id: 1
+    name: "dev_id"
+    bitwidth: 32
+  }
+}
+actions {
+  preamble {
+    id: 24265587
+    name: "MyIngress.set_ports_from_tcp_udp"
+    alias: "set_ports_from_tcp_udp"
+  }
+}
+actions {
+  preamble {
+    id: 28792405
+    name: "MyIngress.ipv4_forward"
+    alias: "ipv4_forward"
+  }
+  params {
+    id: 1
+    name: "dst_mac"
+    bitwidth: 48
+  }
+  params {
+    id: 2
+    name: "src_mac"
+    bitwidth: 48
+  }
+  params {
+    id: 3
+    name: "port"
+    bitwidth: 9
+  }
+}
+actions {
+  preamble {
+    id: 24840994
+    name: "MyIngress.set_mcast_grp"
+    alias: "set_mcast_grp"
+  }
+  params {
+    id: 1
+    name: "mgid"
+    bitwidth: 16
+  }
+}
+actions {
+  preamble {
+    id: 25652968
+    name: "MyIngress.drop"
+    alias: "drop"
+  }
+}
+actions {
+  preamble {
+    id: 18111335
+    name: "MyIngress.export_features"
+    alias: "export_features"
+  }
+}
+actions {
+  preamble {
+    id: 25892419
+    name: "MyIngress.rl_mark"
+    alias: "rl_mark"
+  }
+}
+actions {
+  preamble {
+    id: 28755232
+    name: "MyIngress.rl_nop"
+    alias: "rl_nop"
+  }
+}
+actions {
+  preamble {
+    id: 18321804
+    name: "MyIngress.allow_src"
+    alias: "allow_src"
+  }
+}
+actions {
+  preamble {
+    id: 17391984
+    name: "MyIngress.ctrl_guard_apply"
+    alias: "ctrl_guard_apply"
+  }
+}
+actions {
+  preamble {
+    id: 33352665
+    name: "MyIngress.flow_guard_apply"
+    alias: "flow_guard_apply"
+  }
+}
+actions {
+  preamble {
+    id: 29466412
+    name: "MyIngress.enable_digest"
+    alias: "enable_digest"
+  }
+}
+actions {
+  preamble {
+    id: 17648460
+    name: "MyIngress.apply_rate_limit"
+    alias: "apply_rate_limit"
+  }
+}
+registers {
+  preamble {
+    id: 382214120
+    name: "MyIngress.rl_count_reg"
+    alias: "rl_count_reg"
+  }
+  type_spec {
+    bitstring {
+      bit {
+        bitwidth: 32
+      }
+    }
+  }
+  size: 1024
+}
+registers {
+  preamble {
+    id: 379831567
+    name: "MyIngress.rl_last_ts_reg"
+    alias: "rl_last_ts_reg"
+  }
+  type_spec {
+    bitstring {
+      bit {
+        bitwidth: 32
+      }
+    }
+  }
+  size: 1024
+}
+digests {
+  preamble {
+    id: 401780000
+    name: "feature_digest_t"
+    alias: "feature_digest_t"
+  }
+  type_spec {
+    struct {
+      name: "feature_digest_t"
+    }
+  }
+}
+type_info {
+  structs {
+    key: "feature_digest_t"
+    value {
+      members {
+        name: "device_id"
+        type_spec {
+          bitstring {
+            bit {
+              bitwidth: 32
+            }
+          }
+        }
+      }
+      members {
+        name: "src_ip"
+        type_spec {
+          bitstring {
+            bit {
+              bitwidth: 32
+            }
+          }
+        }
+      }
+      members {
+        name: "dst_ip"
+        type_spec {
+          bitstring {
+            bit {
+              bitwidth: 32
+            }
+          }
+        }
+      }
+      members {
+        name: "protocol"
+        type_spec {
+          bitstring {
+            bit {
+              bitwidth: 8
+            }
+          }
+        }
+      }
+      members {
+        name: "src_port"
+        type_spec {
+          bitstring {
+            bit {
+              bitwidth: 16
+            }
+          }
+        }
+      }
+      members {
+        name: "dst_port"
+        type_spec {
+          bitstring {
+            bit {
+              bitwidth: 16
+            }
+          }
+        }
+      }
+      members {
+        name: "tag_susp"
+        type_spec {
+          bitstring {
+            bit {
+              bitwidth: 8
+            }
+          }
+        }
+      }
+    }
+  }
+}
